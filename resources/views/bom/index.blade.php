@@ -6,8 +6,8 @@
 <h1 class="title">Resep &amp; Takaran Bahan (BOM)</h1>
 <p class="sub">Setiap menu memiliki komposisi bahan. Saat penjualan berhasil, kebutuhan bahan dihitung dari takaran per porsi × jumlah porsi terjual.</p>
 
-<div class="note" style="margin:18px 0">
-  BOM di bawah adalah <b>data yang dapat diubah</b>. Takaran aktual harus divalidasi dengan standar racikan barista sebelum digunakan untuk stok nyata.
+<div style="margin:18px 0">
+  {{-- BOM di bawah adalah <b>data yang dapat diubah</b>. Takaran aktual harus divalidasi dengan standar racikan barista sebelum digunakan untuk stok nyata. --}}
 </div>
 
 {{-- ── Toolbar: Tambah Menu / Kategori ─────────────────────────── --}}
