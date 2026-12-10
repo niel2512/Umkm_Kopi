@@ -447,7 +447,13 @@ function renderCart() {
         remove.type = 'button';
         remove.className = 'btn danger sm';
         remove.style.marginLeft = '4px';
-        remove.textContent = 'Hapus';
+        remove.setAttribute('aria-label', 'Hapus');
+        remove.setAttribute('title', 'Hapus');
+        const removeIcon = document.createElement('span');
+        removeIcon.className = 'material-symbols-outlined';
+        removeIcon.style.fontSize = '16px';
+        removeIcon.textContent = 'delete';
+        remove.appendChild(removeIcon);
         remove.addEventListener('click', () => removeFromCart(id));
 
         controls.append(minus, quantity, plus, remove);
