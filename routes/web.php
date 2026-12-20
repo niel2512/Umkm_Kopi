@@ -87,6 +87,7 @@ Route::middleware(['auth', 'active.account'])->group(function () {
         Route::post('/', [AccountController::class, 'store'])->name('store')->middleware('permission:accounts.create');
         Route::put('/{user}', [AccountController::class, 'update'])->name('update')->middleware('permission:accounts.update');
         Route::post('/{user}/reset-password', [AccountController::class, 'resetPassword'])->name('reset-password')->middleware('permission:accounts.update');
-        Route::post('/{user}/toggle-active', [AccountController::class, 'toggleActive'])->name('toggle-active')->middleware('permission:accounts.delete');
+        Route::post('/{user}/toggle-active', [AccountController::class, 'toggleActive'])->name('toggle-active')->middleware('permission:accounts.delete,accounts.update');
+        Route::delete('/{user}', [AccountController::class, 'destroy'])->name('destroy')->middleware('permission:accounts.delete,accounts.update');
     });
 });

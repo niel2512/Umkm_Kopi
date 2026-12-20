@@ -55,7 +55,7 @@ class RolePermissionSeeder extends Seeder
                     'pos.create', 'inventory.view', 'inventory.manage', 'inventory.adjust',
                     'menu.view', 'menu.manage', 'bom.view', 'bom.manage',
                     'reports.view', 'reports.export', 'transactions.view',
-                    'accounts.view', 'accounts.create', 'accounts.update',
+                    'accounts.view', 'accounts.create', 'accounts.update', 'accounts.delete',
                 ],
             ],
             [

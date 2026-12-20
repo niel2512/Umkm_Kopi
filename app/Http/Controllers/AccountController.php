@@ -130,6 +130,32 @@ class AccountController extends Controller
         return back()->with('success', "Akun \"{$user->name}\" berhasil {$label}.");
     }
 
+    public function destroy(User $user)
+    {
+        if ($user->id === auth()->id()) {
+            return back()->withErrors(['delete' => 'Anda tidak dapat menghapus akun Anda sendiri.']);
+        }
+
+        if ($user->isSuperadmin() && !auth()->user()->isSuperadmin()) {
+            return back()->withErrors(['delete' => 'Anda tidak memiliki izin untuk menghapus akun Superadmin.']);
+        }
+
+        if ($user->isSuperadmin() && $user->is_active) {
+            $activeSuperadminCount = User::whereHas('role', fn($q) => $q->where('slug', 'superadmin'))
+                ->where('is_active', true)
+                ->count();
+
+            if ($activeSuperadminCount <= 1) {
+                return back()->withErrors(['delete' => 'Tidak dapat menghapus Superadmin aktif terakhir. Sistem harus memiliki minimal satu Superadmin aktif.']);
+            }
+        }
+
+        $userName = $user->name;
+        $user->delete();
+
+        return back()->with('success', "Akun \"{$userName}\" berhasil dihapus.");
+    }
+
     /**
      * Cegah Superadmin aktif terakhir dinonaktifkan atau diganti rolenya.
      */

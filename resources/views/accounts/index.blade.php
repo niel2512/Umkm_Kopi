@@ -82,17 +82,18 @@
                     Reset PW
                   </button>
                 @endpermission
-                @permission('accounts.delete')
-                  @if($user->id !== auth()->id())
-                    <form method="POST" action="{{ route('accounts.toggle-active', $user) }}"
-                      onsubmit="return confirm('{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }} akun {{ $user->name }}?')">
-                      @csrf
-                      <button type="submit" class="btn {{ $user->is_active ? 'danger' : 'success-btn' }} sm">
-                        {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                @if(auth()->user()->isSuperadmin() || auth()->user()->hasPermission('accounts.delete') || auth()->user()->hasPermission('accounts.update'))
+                  @if($user->id !== auth()->id() && (!$user->isSuperadmin() || auth()->user()->isSuperadmin()))
+                    <form method="POST" action="{{ route('accounts.destroy', $user) }}"
+                      onsubmit="return confirm('Hapus permanen akun {{ addslashes($user->name) }}? Tindakan ini tidak dapat dibatalkan!')">
+                      @csrf @method('DELETE')
+                      <button type="submit" class="btn danger sm" title="Hapus akun">
+                        <span class="material-symbols-outlined" style="font-size:15px">delete</span>
+                        Hapus
                       </button>
                     </form>
                   @endif
-                @endpermission
+                @endif
               </div>
             </td>
           </tr>
