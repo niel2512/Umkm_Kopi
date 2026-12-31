@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Middleware alias untuk digunakan di routes
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'permission'     => \App\Http\Middleware\CheckPermission::class,
             'active.account' => \App\Http\Middleware\EnsureAccountIsActive::class,

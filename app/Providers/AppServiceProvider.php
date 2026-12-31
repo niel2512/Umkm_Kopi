@@ -50,5 +50,8 @@ class AppServiceProvider extends ServiceProvider
             if ($user->isSuperadmin()) return true;
             return $user->hasPermission($permissionSlug);
         });
+        if ($this->app->environment('production')) {
+        URL::forceScheme('https');
+    }
     }
 }
