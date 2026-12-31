@@ -227,7 +227,7 @@ const MENUS = @json($menusJson);
 let cart = {};
 let checkoutInProgress = false;
 
-const checkoutUrl = @json(route('pos.checkout'));
+const checkoutUrl = @json(route('pos.checkout', [], false));
 
 const checkoutBtn = document.getElementById('checkoutBtn');
 const paymentMethod = document.getElementById('paymentMethod');
